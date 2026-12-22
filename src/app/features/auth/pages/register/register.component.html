@@ -1,0 +1,32 @@
+<form class="form" [formGroup]="form" (ngSubmit)="onRegister()">
+    <h2>Register</h2>
+
+    <label for="name">Name:</label>
+    <input id="name" type="text" formControlName="name">
+    @if (hasError('name', 'required')) {
+        <span class="form__error">El campo name es obligatorio</span>
+    }
+    @if (hasError('name', 'minlength')) {
+        <span class="form__error">El campo name debe ser mayor de 3 caracteres</span>
+    }
+
+    <label for="username">Username:</label>
+    <input id="username" type="text" formControlName="username">
+    @if (hasError('username', 'required')) {
+        <span class="form__error">El campo username es obligatorio</span>
+    }
+    @if (hasError('username', 'minlength')) {
+        <span class="form__error">El campo username debe ser mayor de 3 caracteres</span>
+    }
+
+    <label for="password">Password:</label>
+    <input id="password" type="password" formControlName="password">
+    @if (hasError('password', 'required')) {
+        <span class="form__error">El campo password es obligatorio</span>
+    }
+    @if (hasError('password', 'minlength')) {
+        <span class="form__error">El campo password debe ser mayor de 3 caracteres</span>
+    }
+
+    <input [disabled]="form.invalid" class="form__button" type="submit" value="Register">
+</form>

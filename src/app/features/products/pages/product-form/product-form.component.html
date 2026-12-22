@@ -1,0 +1,20 @@
+<form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+    <label for="name">Nombre:</label>
+    <input type="text" id="name" formControlName="name">
+    <br>
+
+    <label for="price">Price:</label>
+    <input type="number" id="price" formControlName="price">
+    <br>
+
+    <label for="category">Categoria:</label>
+    <select id="category" formControlName="categoryId">
+            <option [ngValue]="0" disabled>Selecciona una categoría</option>
+        @for (category of categories; track $index) {
+            <option [ngValue]="category.id">{{ category.name }}</option>
+        }
+    </select>
+
+    <hr>
+    <input class="button--success" [disabled]="productForm.invalid" type="submit" [value]="isEditMode() ? 'Actualizar producto' : 'Crear producto'">
+</form>

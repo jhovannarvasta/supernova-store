@@ -1,0 +1,16 @@
+<div class="order">
+    <H2>Mi orden</H2>
+    @if (order) {
+        <p>Codigo: {{ order.idOrder }}</p>
+        <p>Estado: {{ order.status }}</p>
+        <p>Total: {{ order.total }}</p>
+        <p>Creado en: {{ order.createdAt }}</p>
+        @if (order.status === 'PENDING_PAYMENT') {
+            <input  [disabled]="paying" (click)="onPayOrder()" class="button--success" type="submit" value="Pagar">
+        }
+    } @else {
+        <p>Orden no existe.</p>
+    }
+
+    <div id="cardPaymentBrick_container"></div>
+</div>

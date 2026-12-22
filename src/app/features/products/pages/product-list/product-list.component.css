@@ -1,0 +1,71 @@
+.product__list {
+    margin-bottom: 10px;
+}
+
+table {
+    width: 100%;
+}
+
+table thead {
+    font-weight: 500;
+    background-color: var(--bg);
+}
+
+table tbody tr:hover {
+    background-color: var(--hover);
+}
+
+table td {
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.table__buttons {
+    display: flex;
+    justify-content: center;
+}
+
+.pagination ul {
+    list-style: none;
+
+    display: flex;
+    gap: 10px;
+}
+
+.pagination__button {
+    text-decoration: none;
+    padding: 10px;
+
+    border: 1px solid var(--border);
+    background-color: var(--bg);
+    color: var(--text);
+
+    &:hover {
+        border-color: var(--hover);
+    }
+    
+    cursor: pointer;
+}
+
+.pagination__button--active {
+    background-color: var(--text);
+    color: white;
+}
+
+.pagination__button--disabled {
+    color: grey;
+    cursor: not-allowed;
+}
+
+app-product-card {
+    display: contents;
+}
+
+.products {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    justify-items: center;
+
+    row-gap: 10px;
+}

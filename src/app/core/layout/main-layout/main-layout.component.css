@@ -1,0 +1,12 @@
+header {
+    width: 100%;
+    height: 72px;
+}
+
+app-header {
+    display: contents;
+}
+
+.main {
+    padding: 0.8rem;
+}

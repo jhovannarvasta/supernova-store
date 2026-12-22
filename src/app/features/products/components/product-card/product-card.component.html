@@ -1,0 +1,18 @@
+<article class="product-card" [class.product-card--outStock]="product.availableStock === 0">
+    <h3>{{ product.name }}</h3>
+    <p>{{ product.price }}</p>
+    <p>{{ product.category.name }}</p>
+
+    <div class="product-card__buttons">
+        @if (product.availableStock === 0) {
+            <button class="button--disabled" (click)="addToCart.emit(product)" >Agregar al carrito</button>
+            <button class="button--disabled" (click)="removeToCart.emit(product.idProduct)" >Eliminar del carrito</button>
+        } @else {
+            <button class="button--success" (click)="addToCart.emit(product)" >Agregar al carrito</button>
+            <button class="button--danger" (click)="removeToCart.emit(product.idProduct)" >Eliminar del carrito</button>
+        }
+    </div>
+    @if (product.availableStock === 0) {
+        <span class="product-card__none">Sin stock</span>
+    }
+</article>

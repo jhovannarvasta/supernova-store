@@ -1,0 +1,17 @@
+<dialog #dialog class="overlay__container">
+    <h2>{{ overlayService.overlay()?.title }}</h2>
+    <p>{{ overlayService.overlay()?.message }}</p>
+
+    <div class="overlay__buttons">
+        @switch (overlayService.overlay()?.type) {
+    
+            @case ('message') {
+                <button class="button--danger" (click)="overlayService.close()">Cerrar</button>
+            }
+            @case ('confirm') {
+                <button class="button--success" (click)="overlayService.overlay()?.onAccept()">Confirmar</button>
+                <button class="button--danger" (click)="overlayService.overlay()?.onCancel()">Cancelar</button>            
+            }
+        }
+    </div>
+</dialog>

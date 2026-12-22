@@ -1,1 +1,149 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --bg: #ffffff;
+  --bg-subtle: #f9fafb;
+  --hover: #f3f4f6;
+  --border: #e5e7eb;
+  --text: #111827;
+  --text-muted: #6b7280;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    height: 100%;
+}
+
+body {
+    height: 100%;
+
+    font-family: 'Google Sans Flex', sans-serif;
+    font-size: 1rem;    
+    font-weight: 400;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+button {
+    font-weight: 500;
+}
+
+input,
+textarea,
+select {
+    font-weight: 400;
+}
+
+app-root, app-overlay, router-outlet {
+    display: contents;
+}
+
+app-auth-layout {
+    
+}
+
+app-main-layout {
+
+}
+
+app-dashboard-layout {
+    width: 100%;
+    height: 100%;
+
+    display: grid;
+    grid-template:
+    "header header" 70px
+    "aside  main" auto / 200px auto;
+}
+
+.button--primary {
+}
+
+.button--secondary {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+
+    padding: 0.5rem 1.5rem;
+
+    background-color: var(--bg);
+    color: var(--text);
+
+    cursor: pointer;
+    border: none;
+
+    transition: all 0.2s;
+
+    &:hover {
+        background-color: var(--hover);
+    }
+}
+
+.button--danger {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+
+    padding: 0.5rem 1.5rem;
+
+    background-color: #FF0000;
+    color: white;
+
+    cursor: pointer;
+    border: none;
+
+    transition: all 0.2s;
+
+    &:hover {
+        background-color: #FF2E2E;
+    }
+}
+
+.button--success {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    
+    padding: 0.5rem 1.5rem;
+
+    background-color: #008000;
+    color: white;
+
+    cursor: pointer;
+    border: none;    
+
+    transition: all 0.2s;
+
+    &:hover {
+        background-color: #00A300;
+    }
+}
+
+.button--disabled {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    
+    padding: 0.5rem 1.5rem;
+
+    background-color: var(--bg);
+    color: var(--text-muted);
+
+    cursor: not-allowed;
+    border: none;
+
+    transition: all 0.2s;
+}

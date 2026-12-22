@@ -1,0 +1,14 @@
+form {
+    display: flex;
+    gap: 10px;
+
+    background-color: var(--bg);
+}
+
+form :first-child {
+    width: 400px;
+    padding: 10px;
+    outline: none;
+
+    border: 1px solid var(--border);
+}

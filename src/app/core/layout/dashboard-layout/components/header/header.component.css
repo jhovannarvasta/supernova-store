@@ -1,0 +1,34 @@
+.dashboard__header {
+    height: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 10px;
+}
+
+.user {
+    display: flex;
+    gap: 10px;
+}
+
+.user__info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dashboard__btn {
+    padding: 0.5rem 1.5rem;
+    background: white;
+    cursor: pointer;
+    color: var(--text);
+    border: none;
+
+    transition: all 0.2s;
+    &:hover {
+        background-color: var(--hover);
+        color: #181818;    
+    }
+}

@@ -1,0 +1,16 @@
+.header {
+    grid-area: header;
+    background-color: var(--bg-subtle);
+}
+
+.aside {
+    grid-area: aside;
+    background-color: var(--bg-subtle);
+}
+
+.main {
+    grid-area: main;
+    background-color: var(--bg-subtle);
+
+    padding: 14px;
+}

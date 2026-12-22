@@ -1,0 +1,121 @@
+<!-- <div class="product__list">
+    @for (product of products; track $index) {
+        <app-product-card
+        [product]="product"
+        (addToCart)="onAddToCart($event)"
+        (removeToCart)="onRemoveToCart($event)"
+        >            
+        </app-product-card>
+    } @empty {
+        <p>Sin productos.</p>
+    }
+</div> -->
+@if (products.length > 0) {
+    <app-product-filters
+    (filtersChange)="onFiltersChange($event)"
+    >
+    </app-product-filters>
+    @if (productView === 'cards') {
+        <div class="products">
+            @for (product of products; track $index) {
+                <app-product-card
+                [product]="product"
+                (addToCart)="onAddToCart($event)"
+                (removeToCart)="onRemoveToCart($event)"
+                >
+                </app-product-card>
+            }
+        </div>
+    } @else {
+        <div class="product__list">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Nombre</th>
+                        <th>Precio</th>
+                        @if (authService.hasAuthority('ROLE_ADMIN')) {
+                            <th>Stock</th>
+                            <th>Stock reservado</th>
+                        }
+                        <th>Categoria</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (product of products; track product.idProduct) {
+                        <tr>
+                            <td>{{ product.idProduct }}</td>
+                            <td>{{ product.name }}</td>
+                            <td>{{ product.price }}</td>
+                            @if (authService.hasAuthority('ROLE_ADMIN')) {
+                                <td>{{ product.stock }}</td>
+                                <td> {{ product.reservedStock }} </td>
+                            }
+                            <td>{{ product.category.name }}</td>
+                            <td>
+                                <div class="table__buttons">
+                                    <button class="button--danger" (click)="onDeleteProduct()">Eliminar</button>
+                                    <button class="button--secondary" (click)="onUpdateProduct(product.idProduct)">Editar</button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    @if (pageResponse && pageResponse.totalPages > 0) {
+        <div class="pagination">
+            <ul>
+                @if (!pageResponse.first) {
+                    <li>
+                        <a
+                        class="pagination__button"
+                        [class.pagination__button--disabled]="pageResponse.first"
+                        [routerLink]="[]"
+                        [queryParams]="{ 
+                            page: pageResponse.number - 1,
+                            size: pageResponse.size
+                        }"
+                        queryParamsHandling="merge"
+                        >
+                        Anterior</a>
+                    </li>
+                }
+                @for (i of pages; track i) {
+                    <li>
+                        <a
+                        class="pagination__button"
+                        [class.pagination__button--active]="pageResponse.number === i"
+                        [routerLink]="[]"
+                        [queryParams]="{
+                            page: i,
+                            size: pageResponse.size
+                        }"
+                        queryParamsHandling="merge"
+                        >
+                        {{ i + 1 }}</a>
+                    </li>
+                }
+                @if (!pageResponse.last) {
+                    <li>
+                        <a
+                        class="pagination__button"
+                        [class.pagination__button--disabled]="pageResponse.last"
+                        [routerLink]="[]"
+                        [queryParams]="{
+                            page: pageResponse.number + 1,
+                            size: pageResponse.size                    
+                        }"
+                        queryParamsHandling="merge"
+                        >
+                        Siguiente</a>
+                    </li>
+                }
+            </ul>
+        </div>
+    }
+} @else {
+    <p>Sin productos.</p>
+}

@@ -1,0 +1,12 @@
+<div class="product">
+    @if (product$ | async; as product) {
+        <app-product-card
+        [product]="product"
+        (addToCart)="onAddToCart($event)"
+        (removeToCart)="onRemoveFromCart($event)"
+        >
+        </app-product-card>
+    } @else {
+        <p>No existe el producto.</p>
+    }
+</div>

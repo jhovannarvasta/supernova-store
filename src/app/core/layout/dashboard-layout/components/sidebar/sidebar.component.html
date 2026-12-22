@@ -1,0 +1,34 @@
+<div class="aside__container">
+    <!-- routerLinkActive (imports: [RouterLink, RouterLinkActive]): agrega la clase indicada cuando la URL coincide
+     con el routerLink (incluye subrutas) y la quita cuando no.
+     Para exigir coincidencia exacta:
+     [routerLinkActiveOptions]="{ exact: true }" -->
+    <ul>
+        <li>
+            <a
+            routerLink="/dashboard"
+            routerLinkActive="aside__item--active"
+            class="aside__item"
+            [routerLinkActiveOptions]="{ exact: true }"
+            >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M4 21V9l8-6l8 6v12h-6v-7h-4v7z"/></svg>
+            Home</a>
+        </li>
+        <li>
+            <a
+            routerLink="/dashboard/products"
+            routerLinkActive="aside__item--active"
+            class="aside__item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M6 22q-.825 0-1.412-.587T4 20V8q0-.825.588-1.412T6 6h2q0-1.65 1.175-2.825T12 2t2.825 1.175T16 6h2q.825 0 1.413.588T20 8v12q0 .825-.587 1.413T18 22zm4-16h4q0-.825-.587-1.412T12 4t-1.412.588T10 6m5.713 4.713Q16 10.425 16 10V8h-2v2q0 .425.288.713T15 11t.713-.288m-6 0Q10 10.426 10 10V8H8v2q0 .425.288.713T9 11t.713-.288"/></svg>
+            Productos</a>
+        </li>
+        <li>
+            <a
+            routerLink="/dashboard/categories"
+            routerLinkActive="aside__item--active"
+            class="aside__item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="m2 11l5-9l5 9zm5 10q-1.65 0-2.825-1.175T3 17t1.175-2.825T7 13t2.825 1.175T11 17t-1.175 2.825T7 21m6 0v-8h8v8zm4-10q-1.425-1.2-2.387-2.025t-1.538-1.45t-.825-1.175T12 5.175q0-1.125.788-1.9T14.75 2.5q.675 0 1.263.313t.987.862q.4-.55.988-.862T19.25 2.5q1.175 0 1.963.775t.787 1.9q0 .625-.25 1.175t-.825 1.175t-1.537 1.45T17 11"/></svg>
+            Categorias</a>
+        </li>
+    </ul>
+</div>

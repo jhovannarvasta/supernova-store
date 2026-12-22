@@ -1,0 +1,31 @@
+.orders {
+    width: 100%;
+    border-color: var(--bg);
+}
+
+.orders h2 {
+    margin-bottom: 10px;
+}
+
+.orders__order {
+    display: block;
+    padding: 10px;
+    margin-bottom: 10px;
+
+    text-decoration: none;
+    color: var(--text);
+
+    border: 1px solid green;
+
+    &:hover {
+        border: 1px solid var(--text);
+    }
+
+    &:visited {
+        color: inherit;
+    }
+}
+
+.orders__order--expired {
+    border-color: red;
+}

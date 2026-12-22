@@ -1,0 +1,12 @@
+<div class="orders">
+    <h2>Mis pedidos</h2>
+    @for (order of orders$ | async; track order.idOrder) {
+        <a [routerLink]="['/orders', order.idOrder]" class="orders__order" [class.orders__order--expired]="order.status === 'EXPIRED'">
+            <p>Codigo: {{ order.idOrder }}</p>
+            <p>Total: {{ order.total }}</p>
+            <p>Creado en: {{ order.createdAt }}</p>
+        </a>
+    } @empty {
+        <p>No tiene pedidos registrados.</p>
+    }
+</div>

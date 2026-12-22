@@ -1,0 +1,48 @@
+<nav class="nav">
+    <div class="nav--left">
+        <div class="nav__logo">
+            <a routerLink="/">
+                <svg width="34" height="34" viewBox="0 0 106 106" xmlns="http://www.w3.org/2000/svg" role="img">
+                <title>Logo Supernova</title>
+                <desc>Icono moderno de una supernova en blanco: núcleo circular sólido pequeño rodeado de dos anillos concéntricos, cada uno con un corte fino en distinta posición angular.</desc>
+                <g fill="none" stroke="#000000">
+                    <circle cx="53" cy="53" r="47" stroke-width="1.8" opacity="0.55" stroke-dasharray="60 10 225" stroke-dashoffset="50" stroke-linecap="round"/>
+                    <circle cx="53" cy="53" r="39" stroke-width="2.8" opacity="0.9" stroke-dasharray="180 10 55" stroke-dashoffset="10" stroke-linecap="round"/>        
+                    <circle cx="53" cy="53" r="32" fill="#000000" stroke="none"/>
+                </g>
+                </svg>
+            </a>
+        </div>
+        <ul class="nav__list">
+            <li><a class="nav__link" routerLink="">Inicio</a></li>
+            <li><a class="nav__link" routerLink="/products">Productos</a></li>
+            @if (authService.user()) {
+                <li><a class="nav__link" routerLink="/orders">Pedidos</a></li>
+            }
+            <li><a class="nav__link" routerLink="/about">Nosotros</a></li>
+            <li><a class="nav__link" routerLink="/contact">Contáctanos</a></li>
+        </ul>
+    </div>
+    <div class="nav--right">
+        @if (authService.user()) {
+            <div class="user__info">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user preview-icon"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <h3>{{ this.authService.user()?.name }}</h3>
+            </div>
+            <button class="button--secondary" (click)="onLogout()">Cerrar sesión</button>
+            @if (authService.hasAuthority('ROLE_ADMIN')) {
+                <a routerLink="/dashboard" class="button--secondary">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"><path fill="#000000" d="M13 9V3h8v6zM3 13V3h8v10zm10 8V11h8v10zM3 21v-6h8v6z"/></svg>
+                    Dashboard
+                </a>
+            }
+        } @else {
+            <button class="button--secondary" (click)="onLogin()">Iniciar sesión</button>
+            <button class="button--secondary" (click)="onRegister()">Registrarme</button>
+        }
+        <button class="button--secondary" (click)="redirectToCart()">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"><path fill="#000000" d="M17 18c-1.11 0-2 .89-2 2a2 2 0 0 0 2 2a2 2 0 0 0 2-2a2 2 0 0 0-2-2M1 2v2h2l3.6 7.59l-1.36 2.45c-.15.28-.24.61-.24.96a2 2 0 0 0 2 2h12v-2H7.42a.25.25 0 0 1-.25-.25q0-.075.03-.12L8.1 13h7.45c.75 0 1.41-.42 1.75-1.03l3.58-6.47c.07-.16.12-.33.12-.5a1 1 0 0 0-1-1H5.21l-.94-2M7 18c-1.11 0-2 .89-2 2a2 2 0 0 0 2 2a2 2 0 0 0 2-2a2 2 0 0 0-2-2"/></svg>
+            {{ this.cartService.count() }}
+        </button>
+    </div>
+</nav>

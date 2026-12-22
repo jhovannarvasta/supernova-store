@@ -1,0 +1,87 @@
+<div class="category-filters">
+    <form [formGroup]="form" (ngSubmit)="onSearch()">
+        <div class="category-filters__filter">
+            <input class="category-filters__search" formControlName="name" type="text">
+            <input [class.category-filters__input--disabled]="form.invalid" class="button--secondary" type="submit" value="Buscar">
+        </div>
+
+        <div class="category-filters__filter">
+            <label for="sort">Ordenar por: </label>
+            <select class="category-filters__order" id="sort" (change)="onChangeSort($event)">
+                <option value="idCategory,asc" selected>Id</option>
+                <option value="name,asc">Nombre</option>
+            </select>
+        </div>
+    </form>
+</div>
+
+<div class="categories">
+    <table>
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (category of categories; track $index) {
+                <tr>
+                    <td>{{ category.id }}</td>
+                    <td>{{ category.name }}</td>
+                    <td>
+                        <div class="table__buttons">
+                            <button class="button--danger">Eliminar</button>
+                            <button class="button--secondary">Editar</button>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="pagination">
+        <ul>
+            <li>
+                @if (!pageResponse.first) {
+                    <a
+                    class="pagination__page"
+                    [routerLink]="[]"
+                    [queryParams]="{
+                        page : pageResponse.number - 1,
+                        size: pageResponse.size
+                    }"
+                    >
+                    Anterior
+                    </a>
+                }
+                @for (i of pages; track i) {
+                    <a
+                    class="pagination__page"
+                    [class.pagination__page--active]="pageResponse.number === i"
+                    [routerLink]="[]"
+                    [queryParams]="{
+                        page: i,
+                        size: pageResponse.size
+                    }"
+                    >
+                    {{ i + 1 }}
+                    </a>
+                }
+                @if (!pageResponse.last) {
+                    <a
+                    class="pagination__page"
+                    [routerLink]="[]"
+                    [queryParams]="{
+                        page: pageResponse.number + 1,
+                        size: pageResponse.size
+                    }"
+                    [class.pagination__page--disabled]="pageResponse.last"
+                    >
+                    Siguiente
+                    </a>
+                }
+            </li>
+        </ul>
+    </div>
+</div>

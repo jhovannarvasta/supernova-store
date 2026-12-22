@@ -1,0 +1,14 @@
+<form class="form" [formGroup]="form" (ngSubmit)="onSubmit()">
+    <h2>Login</h2>
+
+    <label for="username">Username:</label>
+    <input id="username" type="text" formControlName="username">
+
+    <label for="password">Password:</label>
+    <input id="password" type="password" formControlName="password">
+
+    <label for="rememberMe">Remember me?</label>
+    <input id="rememberMe" type="checkbox" formControlName="rememberMe">
+
+    <input [disabled]="form.invalid" class="form__button" type="submit" value="Login">
+</form>

@@ -1,0 +1,55 @@
+.auth-container {
+    height: 100%;
+
+    display: grid;
+    place-items: center;
+}
+
+.form {
+    width: 400px;
+    padding: 2rem;
+    box-shadow: 0 0 40px 2px rgba(0, 0, 0, 0.1);
+}
+
+.form label {
+    margin-top: 1rem;
+    display: block;
+}
+
+.form input {
+    border: 1px solid rgb(228, 226, 226);
+
+    display: block;
+
+    width: 100%;
+    padding: 1rem;
+}
+
+#rememberMe {
+    width: auto;
+}
+
+.form__error {
+    display: block;
+
+    background-color: rgba(255, 0, 0, 0.259);
+    color: rgba(255, 0, 0, 0.646);
+    padding: 0.3rem;
+}
+
+.form__button {
+    margin-top: 1rem;
+    background-color: #1A0000;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.1s;
+
+    &:hover {
+        background-color: #FF0000;
+    } 
+
+    &:disabled {
+        cursor: not-allowed;
+        background-color: grey;
+    }
+}
