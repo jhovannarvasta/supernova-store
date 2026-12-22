@@ -1,27 +1,79 @@
-# TestReturnTres
+Supernova Store
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.17.
+Aplicación web de comercio electrónico desarrollada con Angular, utilizando una arquitectura basada en componentes Standalone y una estructura modular por funcionalidades.
 
-## Development server
+🚀 Características
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+Autenticación: inicio de sesión y registro de usuarios.
 
-## Code scaffolding
+Productos: visualización y gestión del catálogo de productos.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Carrito de compras: administración de productos y cantidades.
 
-## Build
+Dashboard: panel de administración para gestionar la información de la tienda.
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Pagos: integración con Mercado Pago para procesar pagos en línea.
 
-## Running unit tests
+🛠️ Tecnologías utilizadas
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Angular
 
-## Running end-to-end tests
+TypeScript
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+HTML5
 
-## Further help
+CSS3
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+Angular Router
+
+Angular Signals
+
+Mercado Pago
+
+📁 Estructura del proyecto
+
+src/
+└── app/
+    ├── core/
+    ├── shared/
+    └── features/
+        ├── auth/
+        ├── products/
+        ├── cart/
+        └── dashboard/
+
+core/: servicios y funcionalidades principales de la aplicación.
+
+shared/: componentes y recursos reutilizables.
+
+features/: funcionalidades organizadas mediante componentes Standalone.
+
+⚙️ Requisitos
+
+Node.js
+
+npm
+
+Angular CLI
+
+📦 Instalación
+
+Clonar el repositorio:
+
+git clone https://github.com/TU-USUARIO/supernova-store.git
+
+Ingresar al proyecto:
+
+cd supernova-store
+
+Instalar dependencias:
+
+npm install
+
+Ejecutar en desarrollo:
+
+ng serve
+
+La aplicación estará disponible en:
+
+http://localhost:4200
